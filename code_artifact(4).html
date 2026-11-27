@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>葉宗霖 Tsung-Lin Yeh | 國立臺北大學電機工程學系 — 光電工程領域介紹與修課藍圖</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC, Inter 與 JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        canvas: '#FAFAFA',
+                        ink: '#111827',
+                        photonic: '#0284C7',
+                        cyanbeam: '#0EA5E9',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 光波傳輸虛線流動動畫 */
+        @keyframes opticalWave {
+            to {
+                stroke-dashoffset: -24;
+            }
+        }
+        .optical-beam-active {
+            animation: opticalWave 1.1s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-canvas text-ink font-sans antialiased selection:bg-sky-100 selection:text-photonic">
+
+    <!-- 1. 頂部固定導覽列 (Sticky Header) -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-gray-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- 左側姓名與系所識別 -->
+                <div class="flex items-center space-x-3">
+                    <a href="#top" class="flex items-center space-x-2.5 group">
+                        <span class="w-2.5 h-2.5 rounded-full bg-photonic"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-baseline sm:space-x-2">
+                            <span class="font-bold text-ink text-sm sm:text-base tracking-tight">
+                                葉宗霖 <span class="font-normal text-gray-600">Tsung-Lin Yeh</span>
+                            </span>
+                            <span class="text-[11px] sm:text-xs font-medium text-gray-400">
+                                國立臺北大學 電機工程學系
+                            </span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 右側錨點連結與聯絡交流按鈕 -->
+                <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-gray-600">
+                    <a href="#opto-architecture" class="hover:text-photonic transition-colors py-2">
+                        <span class="font-mono text-xs text-gray-400 mr-1">01</span>光電領域架構
+                    </a>
+                    <a href="#core-modules" class="hover:text-photonic transition-colors py-2">
+                        <span class="font-mono text-xs text-gray-400 mr-1">02</span>核心技術模組
+                    </a>
+                    <a href="#ntpu-roadmap" class="hover:text-photonic transition-colors py-2">
+                        <span class="font-mono text-xs text-gray-400 mr-1">03</span>臺北大學修課藍圖
+                    </a>
+                    <button onclick="openContactModal()" class="px-4 py-2 rounded-lg bg-ink text-white text-xs font-medium hover:bg-photonic transition-colors cursor-pointer">
+                        聯絡交流
+                    </button>
+                </nav>
+
+                <!-- 行動版選單按鈕 -->
+                <div class="flex items-center space-x-2 md:hidden">
+                    <button onclick="openContactModal()" class="px-3 py-1.5 rounded-lg bg-ink text-white text-xs font-medium hover:bg-photonic transition-colors">
+                        聯絡交流
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="開啟導覽選單" class="p-2 rounded-lg text-gray-600 hover:text-ink hover:bg-gray-100 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 行動版下拉選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-4 space-y-1">
+            <a href="#opto-architecture" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:text-photonic hover:bg-gray-50">
+                <span class="font-mono text-xs text-gray-400 mr-1.5">01</span>光電領域架構
+            </a>
+            <a href="#core-modules" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:text-photonic hover:bg-gray-50">
+                <span class="font-mono text-xs text-gray-400 mr-1.5">02</span>核心技術模組
+            </a>
+            <a href="#ntpu-roadmap" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:text-photonic hover:bg-gray-50">
+                <span class="font-mono text-xs text-gray-400 mr-1.5">03</span>臺北大學修課藍圖
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. 主視覺區 (Editorial Hero Section) -->
+    <section id="top" class="bg-white border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+            <div class="max-w-4xl">
+                <!-- 學術標籤 -->
+                <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-sky-50/70 border border-sky-200/80 mb-6">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyanbeam"></span>
+                    <span class="font-mono text-[11px] sm:text-xs font-semibold tracking-wider text-photonic uppercase">
+                        NTPU EE · OPTOELECTRONICS &amp; PHOTONICS
+                    </span>
+                </div>
+
+                <!-- 主標題 -->
+                <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.2] mb-6">
+                    光電工程與光子技術 — <span class="text-photonic">探索光與物質交互作用的前沿應用</span>
+                </h1>
+
+                <!-- 副標題 -->
+                <p class="text-base sm:text-xl text-gray-600 leading-relaxed max-w-3xl mb-10">
+                    聚焦半導體光電元件、光學量測與感測系統、光通訊與微光機電整合（MOEMS），建立從電磁理論、量子物理到硬體實作的完整學術視野。
+                </p>
+
+                <!-- 底部三欄式 Metadata 摘要卡片 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 sm:p-5 rounded-xl bg-canvas border border-gray-200">
+                        <div class="font-mono text-[11px] text-gray-400 uppercase tracking-wider mb-1.5">01 · AFFILIATION</div>
+                        <div class="text-xs text-gray-500 mb-0.5">所屬系所</div>
+                        <div class="text-sm sm:text-base font-bold text-ink">國立臺北大學 電機工程學系</div>
+                    </div>
+                    <div class="p-4 sm:p-5 rounded-xl bg-canvas border border-gray-200">
+                        <div class="font-mono text-[11px] text-gray-400 uppercase tracking-wider mb-1.5">02 · RESEARCH FOCUS</div>
+                        <div class="text-xs text-gray-500 mb-0.5">研究方向</div>
+                        <div class="text-sm sm:text-base font-bold text-ink">光電工程 / 半導體與光學感測</div>
+                    </div>
+                    <div class="p-4 sm:p-5 rounded-xl bg-canvas border border-gray-200">
+                        <div class="font-mono text-[11px] text-gray-400 uppercase tracking-wider mb-1.5">03 · ACADEMIC GOAL</div>
+                        <div class="text-xs text-gray-500 mb-0.5">學術目標</div>
+                        <div class="text-sm sm:text-base font-bold text-ink">實驗室專題研究 · 研究所深造</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Section 01: 光電工程系統架構與物理核心 -->
+    <section id="opto-architecture" class="py-16 sm:py-24 bg-canvas border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 區塊標頭 -->
+            <div class="mb-12">
+                <span class="font-mono text-xs sm:text-sm font-semibold text-photonic tracking-wider">01 / OPTOELECTRONIC SYSTEM ARCHITECTURE</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-2">
+                    光電工程系統架構與物理核心
+                </h2>
+            </div>
+
+            <!-- 雙欄佈局：左側物理機制說明，右側互動式光電系統架構圖 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                <!-- 左側說明 -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-white border border-gray-200 rounded-2xl p-6 sm:p-7">
+                        <h3 class="text-lg font-bold text-ink mb-3">
+                            連結電磁學、固態物理與電子電路的橋樑
+                        </h3>
+                        <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-5">
+                            光電工程（Optoelectronics &amp; Photonics）研究光子與電子在材料與元件中的能量及資訊轉換。完整的光電應用系統通常由三大核心物理機制串聯而成：
+                        </p>
+
+                        <!-- 三大核心機制 -->
+                        <div class="space-y-3">
+                            <div class="p-3.5 rounded-xl bg-canvas border border-gray-200/80">
+                                <div class="flex items-center space-x-2 mb-1">
+                                    <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-sky-50 text-photonic">01 電光轉換</span>
+                                    <span class="text-xs font-semibold text-ink">光源激發與發射</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                    透過半導體載子注入與受激輻射，將電能精準轉換為具備特定波長與同調性的光波訊號。
+                                </p>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-canvas border border-gray-200/80">
+                                <div class="flex items-center space-x-2 mb-1">
+                                    <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-sky-50 text-photonic">02 光學傳輸</span>
+                                    <span class="text-xs font-semibold text-ink">光波導與光學調變</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                    利用折射率分佈、透鏡成像與光電效應，引導光束傳輸路徑並對振幅、相位或偏振態進行調變。
+                                </p>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-canvas border border-gray-200/80">
+                                <div class="flex items-center space-x-2 mb-1">
+                                    <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-sky-50 text-photonic">03 光電轉換</span>
+                                    <span class="text-xs font-semibold text-ink">光偵測與訊號處理</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                    光偵測器吸收光子產生光電流，再經由低雜訊類比前端電路放大濾波，還原出高信噪比的電氣資訊。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 工程思維卡片 -->
+                    <div class="bg-white border border-gray-200 rounded-2xl p-6 sm:p-7">
+                        <div class="flex items-center space-x-2 mb-2.5">
+                            <span class="w-2 h-2 rounded-full bg-cyanbeam"></span>
+                            <h3 class="text-base font-bold text-ink">理論模型與實驗量測並重的工程思維</h3>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            光電元件的效能高度依賴材料能帶結構、波導幾何與外部環境溫度。我期許透過建立嚴謹的電磁與半導體物理模型，搭配光學平台架設與精密電性量測，從真實實驗數據中掌握元件特性與系統優化方向。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 右側互動式「光電感測與光訊號轉換系統」SVG 架構圖 -->
+                <div class="lg:col-span-7 bg-white border border-gray-200 rounded-2xl p-5 sm:p-7">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-ink">
+                                光電感測與光訊號轉換系統架構圖
+                            </h3>
+                            <p class="text-xs text-gray-500 mt-0.5">
+                                點擊下方任一訊號鏈模組，檢視對應的物理機制、關鍵參數與硬體實作重點
+                            </p>
+                        </div>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-sky-50 text-photonic border border-sky-200/70 font-mono text-xs self-start sm:self-center">
+                            Interactive Signal Chain
+                        </span>
+                    </div>
+
+                    <!-- SVG 畫布容器 -->
+                    <div class="w-full overflow-x-auto rounded-xl bg-canvas border border-gray-200 p-3 sm:p-5">
+                        <svg viewBox="0 0 820 310" class="w-full h-auto min-w-[580px] select-none" role="img" aria-label="光電感測與光訊號轉換系統互動架構圖">
+                            <defs>
+                                <marker id="arrow-electrical" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151" />
+                                </marker>
+                                <marker id="arrow-optical" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0EA5E9" />
+                                </marker>
+                                <!-- 背景微點陣 -->
+                                <pattern id="opto-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                    <circle cx="2" cy="2" r="1" fill="#E5E7EB" />
+                                </pattern>
+                            </defs>
+
+                            <rect width="820" height="310" fill="url(#opto-grid)" />
+
+                            <!-- 領域分區標示：電域 -> 光域 -> 電域 -->
+                            <text x="125" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#6B7280">ELECTRICAL DOMAIN</text>
+                            <line x1="255" y1="16" x2="255" y2="294" stroke="#E5E7EB" stroke-width="1.5" stroke-dasharray="4,4" />
+                            <text x="455" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#0284C7">OPTICAL DOMAIN (PHOTONS hν)</text>
+                            <line x1="655" y1="16" x2="655" y2="294" stroke="#E5E7EB" stroke-width="1.5" stroke-dasharray="4,4" />
+                            <text x="738" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#6B7280">ELECTRICAL</text>
+
+                            <!-- 1. 驅動電路與光源發射 (LD / LED Driver) -->
+                            <g id="node-emitter" class="cursor-pointer" onclick="selectOptoNode('emitter')">
+                                <rect x="24" y="54" width="212" height="76" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5" class="transition-all" />
+                                <rect x="36" y="64" width="46" height="18" rx="4" fill="#E0F2FE" />
+                                <text x="59" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0284C7">01 E→O</text>
+                                <text x="130" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">驅動電路與光源發射</text>
+                                <text x="130" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4B5563">LD / LED Driver</text>
+                            </g>
+
+                            <!-- 光波連線 1 -> 2 -->
+                            <line id="beam-1-2" x1="236" y1="92" x2="288" y2="92" stroke="#0EA5E9" stroke-width="2.5" stroke-dasharray="6,6" class="optical-beam-active" marker-end="url(#arrow-optical)" />
+                            <text x="262" y="82" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#0284C7">hν</text>
+
+                            <!-- 2. 光學調變與傳輸介質 (Optical Waveguide / Lens) -->
+                            <g id="node-waveguide" class="cursor-pointer" onclick="selectOptoNode('waveguide')">
+                                <rect x="296" y="54" width="224" height="76" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2" class="transition-all" />
+                                <rect x="308" y="64" width="54" height="18" rx="4" fill="#F3F4F6" />
+                                <text x="335" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#4B5563">02 OPTICS</text>
+                                <text x="408" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">光學調變與傳輸介質</text>
+                                <text x="408" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4B5563">Optical Waveguide / Lens</text>
+                            </g>
+
+                            <!-- 光波連線 2 -> 3 (垂直向下折射至目標物) -->
+                            <polyline id="beam-2-3" points="520,92 565,92 565,148" fill="none" stroke="#0EA5E9" stroke-width="2.5" stroke-dasharray="6,6" marker-end="url(#arrow-optical)" />
+
+                            <!-- 3. 目標物與光學交互作用 (Target / Optical Medium) -->
+                            <g id="node-target" class="cursor-pointer" onclick="selectOptoNode('target')">
+                                <rect x="452" y="156" width="226" height="76" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2" class="transition-all" />
+                                <rect x="464" y="166" width="62" height="18" rx="4" fill="#F3F4F6" />
+                                <text x="495" y="178" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#4B5563">03 MEDIUM</text>
+                                <text x="565" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">目標物與光學交互作用</text>
+                                <text x="565" y="218" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4B5563">Target / Optical Medium</text>
+                            </g>
+
+                            <!-- 光波連線 3 -> 4 (反射/散射回光偵測器) -->
+                            <line id="beam-3-4" x1="452" y1="194" x2="386" y2="194" stroke="#0EA5E9" stroke-width="2.5" stroke-dasharray="6,6" marker-end="url(#arrow-optical)" />
+                            <text x="419" y="184" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#0284C7">ΔI, Δφ</text>
+
+                            <!-- 4. 光偵測器與光電轉換 (Photodiode / CMOS Sensor) -->
+                            <g id="node-detector" class="cursor-pointer" onclick="selectOptoNode('detector')">
+                                <rect x="152" y="156" width="226" height="76" rx="12" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2" class="transition-all" />
+                                <rect x="164" y="166" width="46" height="18" rx="4" fill="#F3F4F6" />
+                                <text x="187" y="178" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#4B5563">04 O→E</text>
+                                <text x="265" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">光偵測器與光電轉換</text>
+                                <text x="265" y="218" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#4B5563">Photodiode / CMOS Sensor</text>
+                            </g>
+
+                            <!-- 電訊號連線 4 -> 5 -->
+                            <polyline points="265,232 265,268 585,268" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#arrow-electrical)" />
+                            <text x="425" y="259" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#374151">Photocurrent I_ph (nA ~ μA)</text>
+
+                            <!-- 5. 轉阻放大與訊號處理 (TIA & Signal Processing) -->
+                            <g id="node-tia" class="cursor-pointer" onclick="selectOptoNode('tia')">
+                                <rect x="593" y="242" width="206" height="54" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2" class="transition-all" />
+                                <text x="696" y="265" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">05 轉阻放大與訊號處理</text>
+                                <text x="696" y="282" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4B5563">TIA &amp; Signal Processing</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- 下方細節面板 (預設選中第一個模組) -->
+                    <div class="mt-5 rounded-xl bg-canvas border border-gray-200 p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-gray-200/80">
+                            <div class="flex items-center space-x-2">
+                                <span id="opto-badge" class="px-2.5 py-0.5 rounded bg-sky-100 text-photonic font-mono text-xs font-semibold">
+                                    MODULE 01 · E→O EMISSION
+                                </span>
+                                <h4 id="opto-title" class="text-base font-bold text-ink">
+                                    驅動電路與光源發射（LD / LED Driver）
+                                </h4>
+                            </div>
+                            <span class="text-xs text-gray-400">點擊圖中模組切換檢視</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm">
+                            <div>
+                                <div class="font-mono text-[11px] font-semibold text-gray-400 uppercase mb-1">物理機制 Physical Mechanism</div>
+                                <p id="opto-mechanism" class="text-gray-700 leading-relaxed">
+                                    透過順向偏壓將電子與電洞注入直接能隙半導體主動區，產生自發輻射（LED）或光學共振腔內的受激輻射（LD），將電能轉換為特定波長的光子流。
+                                </p>
+                            </div>
+                            <div>
+                                <div class="font-mono text-[11px] font-semibold text-gray-400 uppercase mb-1">關鍵參數 / 數學模型 Key Metrics</div>
+                                <p id="opto-model" class="text-gray-700 leading-relaxed">
+                                    光子能量 E = hν = hc/λ、閾值電流（Threshold Current I_th）、外部量子效率（EQE）與光功率-電流（L-I）線性特性曲線。
+                                </p>
+                            </div>
+                            <div>
+                                <div class="font-mono text-[11px] font-semibold text-gray-400 uppercase mb-1">硬體實作重點 Hardware Focus</div>
+                                <p id="opto-hardware" class="text-gray-700 leading-relaxed">
+                                    精密定電流源（Constant Current Driver）、自動功率控制（APC）回授迴路與熱電致冷器（TEC）溫控穩定。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Section 02: 光電工程四大核心技術模組 (2x2 Bento Grid) -->
+    <section id="core-modules" class="py-16 sm:py-24 bg-white border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <span class="font-mono text-xs sm:text-sm font-semibold text-photonic tracking-wider">02 / CORE TECHNICAL MODULES</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-2">
+                    光電工程四大核心技術模組
+                </h2>
+                <p class="text-sm sm:text-base text-gray-600 mt-3 max-w-2xl">
+                    從微觀半導體元件物理、宏觀波動光學設計到低雜訊類比感測電路與系統應用，建構完整的光電專業知識架構：
+                </p>
+            </div>
+
+            <!-- 2x2 Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 01 / 半導體光電元件物理 -->
+                <div class="group bg-canvas hover:bg-white border border-gray-200 hover:border-photonic/60 rounded-2xl p-6 sm:p-8 transition-all duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-white border border-gray-200 text-photonic group-hover:bg-sky-50 group-hover:border-sky-200 transition-colors">
+                                01 / SEMICONDUCTOR OPTOELECTRONICS
+                            </span>
+                            <svg class="w-5 h-5 text-gray-400 group-hover:text-photonic transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-ink mb-2">
+                            半導體光電元件物理
+                        </h3>
+                        <p class="font-mono text-xs text-gray-400 mb-3">Semiconductor Optoelectronics</p>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                            探討直接能隙與間接能隙半導體之能帶結構，深入分析 PN 接面與異質接面中發光二極體（LED）、雷射二極體（LD）與光偵測器（Photodiode）的載子複合機制、內外部量子效率與響應頻寬。
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-200/80 flex flex-wrap gap-2">
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-700">直接/間接能隙</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-700">LED / LD 雷射物理</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-700">量子效率 EQE</span>
+                    </div>
+                </div>
+
+                <!-- 02 / 幾何與波動光學設計 -->
+                <div class="group bg-canvas hover:bg-white border border-gray-200 hover:border-photonic/60 rounded-2xl p-6 sm:p-8 transition-all duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-white border border-gray-200 text-photonic group-hover:bg-sky-50 group-hover:border-sky-200 transition-colors">
+                                02 / GEOMETRIC &amp; WAVE OPTICS
+                            </span>
+                            <svg class="w-5 h-5 text-gray-400 group-hover:text-photonic transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-ink mb-2">
+                            幾何與波動光學設計
+                        </h3>
+                        <p class="font-mono text-xs text-gray-400 mb-3">Geometric &amp; Wave Optics</p>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                            掌握光線追跡（Ray Tracing）、透鏡成像與像差分析、光的干涉與繞射波動理論，以及多層光學薄膜濾波（Optical Thin Films）與偏振光調控技術，提升光學系統耦合與傳輸效率。
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-200/80 flex flex-wrap gap-2">
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-700">光線追跡與成像</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-700">干涉與繞射</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-700">光學薄膜與偏振</span>
+                    </div>
+                </div>
+
+                <!-- 03 / 光電量測與類比前端電路 -->
+                <div class="group bg-canvas hover:bg-white border border-gray-200 hover:border-photonic/60 rounded-2xl p-6 sm:p-8 transition-all duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-white border border-gray-200 text-photonic group-hover:bg-sky-50 group-hover:border-sky-200 transition-colors">
+                                03 / OPTOELECTRONIC MEASUREMENT &amp; AFE
+                            </span>
+                            <svg class="w-5 h-5 text-gray-400 group-hover:text-photonic transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-ink mb-2">
+                            光電量測與類比前端電路
+                        </h3>
+                        <p class="font-mono text-xs text-gray-400 mb-3">Optoelectronic Measurement &amp; AFE</p>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                            設計低雜訊轉阻放大器（Transimpedance Amplifier, TIA）、光學斬波器結合鎖相放大（Lock-in Amplification）與光電訊號調變技術，確保奈安培（nA）等級微弱光電流在環境雜訊下的高信噪比（SNR）擷取。
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-200/80 flex flex-wrap gap-2">
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-700">低雜訊 TIA 設計</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-700">鎖相放大技術</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-700">高 SNR 訊號擷取</span>
+                    </div>
+                </div>
+
+                <!-- 04 / 先進光電應用系統 -->
+                <div class="group bg-canvas hover:bg-white border border-gray-200 hover:border-photonic/60 rounded-2xl p-6 sm:p-8 transition-all duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-white border border-gray-200 text-photonic group-hover:bg-sky-50 group-hover:border-sky-200 transition-colors">
+                                04 / ADVANCED PHOTONIC APPLICATIONS
+                            </span>
+                            <svg class="w-5 h-5 text-gray-400 group-hover:text-photonic transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-ink mb-2">
+                            先進光電應用系統
+                        </h3>
+                        <p class="font-mono text-xs text-gray-400 mb-3">Advanced Photonic Applications</p>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                            聚焦高速光纖通訊傳輸與矽光子積體光學、飛時測距光達（LiDAR）三維環境感測、微光機電系統（MOEMS）、先進顯示技術以及非侵入式生醫光電檢測等跨領域整合應用。
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-200/80 flex flex-wrap gap-2">
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-700">高速光纖通訊</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-700">LiDAR 光達感測</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-white border border-gray-200 text-gray-700">MOEMS / 生醫光電</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Section 03: 國立臺北大學電機工程學系 — 光電方向修課與專題藍圖 -->
+    <section id="ntpu-roadmap" class="py-16 sm:py-24 bg-canvas border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <span class="font-mono text-xs sm:text-sm font-semibold text-photonic tracking-wider">03 / NTPU EE CURRICULUM &amp; RESEARCH ROADMAP</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-2">
+                    國立臺北大學電機工程學系 — 光電方向修課與專題藍圖
+                </h2>
+                <p class="text-sm sm:text-base text-gray-600 mt-3 max-w-3xl">
+                    嚴格對照國立臺北大學電機工程學系（NTPU EE）之必修基礎與光電半導體領域選修課程架構，規劃大一至研究所的階段性學習與實驗室專題路徑：
+                </p>
+            </div>
+
+            <!-- 四階段水平/響應式時間軸卡片網格 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+                <!-- 階段 01｜大一 -->
+                <div class="bg-white border-2 border-photonic/70 rounded-2xl p-6 flex flex-col justify-between shadow-2xs">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-photonic text-white">
+                                階段 01 · 大一
+                            </span>
+                            <span class="font-mono text-[11px] font-semibold text-photonic">FRESHMAN</span>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-ink mb-4">
+                            數理基礎與電路實驗啟蒙
+                        </h3>
+
+                        <!-- 北大電機對應課程 -->
+                        <div class="mb-4 p-3.5 rounded-xl bg-sky-50/60 border border-sky-100">
+                            <div class="font-mono text-[11px] font-semibold text-photonic uppercase mb-2">
+                                北大電機對應必修課程
+                            </div>
+                            <ul class="space-y-1.5 text-xs font-medium text-ink">
+                                <li class="flex items-start space-x-1.5">
+                                    <span class="text-photonic mt-0.5">•</span>
+                                    <span>微積分（一）（二）</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <span class="text-photonic mt-0.5">•</span>
+                                    <span>普通物理（一）（二）、普通物理實驗</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <span class="text-photonic mt-0.5">•</span>
+                                    <span>計算機概論</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <span class="text-photonic mt-0.5">•</span>
+                                    <span>邏輯設計與實驗</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-gray-100">
+                        <div class="font-mono text-[11px] font-semibold text-gray-400 uppercase mb-1">學習重點</div>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            建立波動光學與電磁現象的微積分與物理直覺，熟悉基礎光學與電子儀器操作。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 階段 02｜大二 -->
+                <div class="bg-white border border-gray-200 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-gray-100 text-gray-800">
+                                階段 02 · 大二
+                            </span>
+                            <span class="font-mono text-[11px] font-semibold text-gray-400">SOPHOMORE</span>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-ink mb-4">
+                            核心電磁與電子學紮根
+                        </h3>
+
+                        <!-- 北大電機對應課程 -->
+                        <div class="mb-4 p-3.5 rounded-xl bg-canvas border border-gray-200/80">
+                            <div class="font-mono text-[11px] font-semibold text-gray-500 uppercase mb-2">
+                                北大電機對應必修課程
+                            </div>
+                            <ul class="space-y-1.5 text-xs font-medium text-ink">
+                                <li class="flex items-start space-x-1.5">
+                                    <span class="text-photonic mt-0.5">•</span>
+                                    <span>工程數學（一）（二）</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <span class="text-photonic mt-0.5">•</span>
+                                    <span>電路學（一）（二）</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <span class="text-photonic mt-0.5">•</span>
+                                    <span>電子學（一）（二）、電子學實驗</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <span class="text-photonic mt-0.5">•</span>
+                                    <span>電磁學（一）（二）</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-gray-100">
+                        <div class="font-mono text-[11px] font-semibold text-gray-400 uppercase mb-1">學習重點</div>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            掌握馬克士威方程式（Maxwell's Equations）與電磁波傳播理論，並具備設計光電感測器前端類比放大電路的實作能力。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 階段 03｜大三 -->
+                <div class="bg-white border border-gray-200 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-gray-100 text-gray-800">
+                                階段 03 · 大三
+                            </span>
+                            <span class="font-mono text-[11px] font-semibold text-photonic">LAB RESEARCH</span>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-ink mb-4">
+                            光電核心選修與專題實作
+                        </h3>
+
+                        <!-- 北大電機對應課程 -->
+                        <div class="mb-4 p-3.5 rounded-xl bg-canvas border border-gray-200/80">
+                            <div class="font-mono text-[11px] font-semibold text-gray-500 uppercase mb-2">
+                                北大電機光電選修與專題
+                            </div>
+                            <ul class="space-y-1.5 text-xs font-medium text-ink">
+                                <li class="flex items-start space-x-1.5">
+                                    <span class="text-photonic mt-0.5">•</span>
+                                    <span>固態電子學 / 半導體元件物理</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <span class="text-photonic mt-0.5">•</span>
+                                    <span>光電工程導論</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <span class="text-photonic mt-0.5">•</span>
+                                    <span>光學工程 / 雷射原理</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <span class="text-photonic mt-0.5">•</span>
+                                    <span>訊號與系統、專題研究（一）（二）</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-gray-100">
+                        <div class="font-mono text-[11px] font-semibold text-gray-400 uppercase mb-1">學習重點（加入教授實驗室）</div>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            深入理解半導體能帶結構與光電元件物理機制；正式進入北大電機光電相關實驗室參與專題研究，進行光學系統架設與元件特性量測。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 階段 04｜大四與研究所 -->
+                <div class="bg-white border border-gray-200 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-gray-100 text-gray-800">
+                                階段 04 · 大四與研究所
+                            </span>
+                            <span class="font-mono text-[11px] font-semibold text-gray-400">GRADUATE</span>
+                        </div>
+
+                        <h3 class="text-lg font-bold text-ink mb-4">
+                            進階光子技術與論文深造
+                        </h3>
+
+                        <!-- 北大電機對應課程 -->
+                        <div class="mb-4 p-3.5 rounded-xl bg-canvas border border-gray-200/80">
+                            <div class="font-mono text-[11px] font-semibold text-gray-500 uppercase mb-2">
+                                進階選修與研究所課程
+                            </div>
+                            <ul class="space-y-1.5 text-xs font-medium text-ink">
+                                <li class="flex items-start space-x-1.5">
+                                    <span class="text-photonic mt-0.5">•</span>
+                                    <span>光纖通訊導論</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <span class="text-photonic mt-0.5">•</span>
+                                    <span>平面顯示器技術 / 積體光學</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <span class="text-photonic mt-0.5">•</span>
+                                    <span>微波工程</span>
+                                </li>
+                                <li class="flex items-start space-x-1.5">
+                                    <span class="text-photonic mt-0.5">•</span>
+                                    <span>研究所光電與半導體組專業課程</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-gray-100">
+                        <div class="font-mono text-[11px] font-semibold text-gray-400 uppercase mb-1">學習重點</div>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            整合光電元件物理與高速光訊號處理技術，完成大學部專題成果並銜接研究所碩士班深造。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 極簡學術頁尾 (Minimalist Footer) -->
+    <footer class="bg-white py-12 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-8 border-b border-gray-200">
+                <div>
+                    <div class="flex items-center space-x-2 mb-1.5">
+                        <span class="w-2 h-2 rounded-full bg-photonic"></span>
+                        <span class="font-bold text-ink text-base">葉宗霖 Tsung-Lin Yeh</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-500">
+                        國立臺北大學 電機工程學系 · Department of Electrical Engineering, National Taipei University
+                    </p>
+                </div>
+
+                <!-- 快速回到頂部與開啟聯絡資訊視窗按鈕 -->
+                <div class="flex items-center space-x-3">
+                    <a href="#top" class="px-4 py-2 rounded-lg border border-gray-200 bg-canvas text-gray-700 text-xs font-medium hover:border-gray-300 hover:text-ink transition-colors">
+                        ↑ 回到頂部
+                    </a>
+                    <button onclick="openContactModal()" class="px-4 py-2 rounded-lg bg-ink text-white text-xs font-medium hover:bg-photonic transition-colors cursor-pointer">
+                        開啟聯絡資訊
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-2">
+                <p class="font-mono">OPTOELECTRONICS &amp; PHOTONICS TRACK · ACADEMIC PORTFOLIO</p>
+                <p>© 2026 葉宗霖 Tsung-Lin Yeh. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 聯絡資訊 Modal (Contact Modal) -->
+    <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-gray-900/40 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-white border border-gray-200 rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-xl transform transition-all" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-gray-100">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-photonic"></span>
+                    <h3 id="modal-title" class="text-lg font-bold text-ink">聯絡交流資訊</h3>
+                </div>
+                <button onclick="closeContactModal()" aria-label="關閉視窗" class="p-1.5 rounded-lg text-gray-400 hover:text-ink hover:bg-gray-100 transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <p class="text-sm text-gray-600 leading-relaxed mb-5">
+                感謝教授撥冗審閱。若有任何課程修習建議或實驗室專題指導機會，歡迎透過以下學術信箱與我聯繫：
+            </p>
+
+            <div class="space-y-3 mb-6">
+                <div class="p-3.5 rounded-xl bg-canvas border border-gray-200">
+                    <div class="font-mono text-[11px] text-gray-400 uppercase mb-1">Student &amp; Department</div>
+                    <div class="text-sm font-bold text-ink">葉宗霖 Tsung-Lin Yeh</div>
+                    <div class="text-xs text-gray-500 mt-0.5">國立臺北大學 電機工程學系</div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-canvas border border-gray-200">
+                    <div class="font-mono text-[11px] text-gray-400 uppercase mb-1.5">Academic Email</div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="modal-email-text" class="font-mono text-xs sm:text-sm font-medium text-ink select-all break-all">
+                            s411587032@gm.ntpu.edu.tw
+                        </span>
+                        <button onclick="copyModalEmail()" class="px-3 py-1.5 rounded-lg bg-photonic text-white text-xs font-medium hover:bg-sky-700 transition-colors shrink-0 cursor-pointer">
+                            一鍵複製
+                        </button>
+                    </div>
+                    <div id="modal-copy-toast" class="hidden mt-2 text-xs font-medium text-emerald-600">
+                        ✓ 已成功複製信箱至剪貼簿
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end">
+                <button onclick="closeContactModal()" class="w-full sm:w-auto px-5 py-2 rounded-lg bg-gray-100 text-gray-700 text-xs font-medium hover:bg-gray-200 transition-colors cursor-pointer">
+                    關閉視窗
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 互動腳本 -->
+    <script>
+        // 行動版導覽選單切換
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        // 光電感測與光訊號轉換系統模組資料
+        const optoModules = {
+            emitter: {
+                badge: 'MODULE 01 · E→O EMISSION',
+                title: '驅動電路與光源發射（LD / LED Driver）',
+                mechanism: '透過順向偏壓將電子與電洞注入直接能隙半導體主動區，產生自發輻射（LED）或光學共振腔內的受激輻射（LD），將電能轉換為特定波長的光子流。',
+                model: '光子能量 E = hν = hc/λ、閾值電流（Threshold Current I_th）、外部量子效率（EQE）與光功率-電流（L-I）線性特性曲線。',
+                hardware: '精密定電流源（Constant Current Driver）、自動功率控制（APC）回授迴路與熱電致冷器（TEC）溫控穩定。'
+            },
+            waveguide: {
+                badge: 'MODULE 02 · OPTICAL MODULATION',
+                title: '光學調變與傳輸介質（Optical Waveguide / Lens）',
+                mechanism: '利用全反射原理與折射率分佈引導光波低損耗傳播，並透過透鏡組準直聚焦或利用電光效應調變光波之振幅、相位與偏振狀態。',
+                model: '司乃耳定律（Snell’s Law）、數值孔徑（NA）、光波導模態色散與馬赫-曾德爾調變器（MZM）之半波電壓 V_π。',
+                hardware: '單模/多模光纖、非球面準直透鏡、光學濾波片、偏振分光鏡（PBS）與矽光子波導晶片。'
+            },
+            target: {
+                badge: 'MODULE 03 · LIGHT-MATTER INTERACTION',
+                title: '目標物與光學交互作用（Target / Optical Medium）',
+                mechanism: '入射光束與待測目標物或傳輸介質發生反射、散射、吸收或都卜勒頻移，使光波攜帶距離、表面形貌或化學濃度等物理資訊。',
+                model: '比爾-朗伯吸收定律（Beer-Lambert Law I = I₀e^(-αL)）、飛時測距（ToF Δt = 2d/c）與光學干涉相位差 Δφ。',
+                hardware: '光達（LiDAR）掃描反射目標、生醫光電檢測樣本槽或光纖感測應變區域。'
+            },
+            detector: {
+                badge: 'MODULE 04 · O→E DETECTION',
+                title: '光偵測器與光電轉換（Photodiode / CMOS Sensor）',
+                mechanism: '逆向偏壓半導體空乏區吸收能量大於能隙（hν ≥ E_g）的入射光子，激發電子-電洞對並在內建電場下分離形成光電流。',
+                model: '光響應度（Responsivity R = I_ph / P_opt）、暗電流（Dark Current）、接面電容 C_j 與雜訊等效功率（NEP）。',
+                hardware: 'PIN 光二極體、高靈敏度雪崩光二極體（APD）、單光子雪崩二極體（SPAD）與高速 CMOS 影像感測器。'
+            },
+            tia: {
+                badge: 'MODULE 05 · TIA & SIGNAL PROCESSING',
+                title: '轉阻放大與訊號處理（TIA & Signal Processing）',
+                mechanism: '將光偵測器輸出的微弱光電流線性轉換為電壓訊號，抑制熱雜訊與散粒雜訊，並透過數位訊號處理還原目標物理量。',
+                model: '轉阻增益 V_out = -I_ph · R_f、增益頻寬積（GBW）、回授補償電容 C_f 穩定度分析與信噪比（SNR）。',
+                hardware: '低輸入偏壓電流 FET 運算放大器、鎖相放大器（Lock-in Amplifier）、抗混疊濾波器與高速 ADC。'
+            }
+        };
+
+        // 切換光電系統模組高亮與細節顯示
+        function selectOptoNode(key) {
+            const data = optoModules[key];
+            if (!data) return;
+
+            const nodeKeys = ['emitter', 'waveguide', 'target', 'detector', 'tia'];
+            nodeKeys.forEach(k => {
+                const group = document.getElementById(`node-${k}`);
+                if (!group) return;
+                const mainRect = group.querySelector('rect:first-of-type');
+                const tagRect = group.querySelector('rect:nth-of-type(2)');
+                const tagText = group.querySelector('text:first-of-type');
+
+                if (k === key) {
+                    if (mainRect) {
+                        mainRect.setAttribute('stroke', '#0284C7');
+                        mainRect.setAttribute('stroke-width', '2.5');
+                        mainRect.setAttribute('fill', '#F0F9FF');
+                    }
+                    if (tagRect) tagRect.setAttribute('fill', '#BAE6FD');
+                    if (tagText && k !== 'tia') tagText.setAttribute('fill', '#0284C7');
+                } else {
+                    if (mainRect) {
+                        mainRect.setAttribute('stroke', '#D1D5DB');
+                        mainRect.setAttribute('stroke-width', '2');
+                        mainRect.setAttribute('fill', '#FFFFFF');
+                    }
+                    if (tagRect) tagRect.setAttribute('fill', '#F3F4F6');
+                    if (tagText && k !== 'tia') tagText.setAttribute('fill', '#4B5563');
+                }
+            });
+
+            // 更新光波流動動畫指示
+            const beams = {
+                emitter: document.getElementById('beam-1-2'),
+                waveguide: document.getElementById('beam-2-3'),
+                target: document.getElementById('beam-3-4'),
+                detector: document.getElementById('beam-3-4')
+            };
+            Object.values(beams).forEach(b => {
+                if (b) b.classList.remove('optical-beam-active');
+            });
+            if (beams[key]) {
+                beams[key].classList.add('optical-beam-active');
+            }
+
+            // 更新下方細節面板文字
+            document.getElementById('opto-badge').textContent = data.badge;
+            document.getElementById('opto-title').textContent = data.title;
+            document.getElementById('opto-mechanism').textContent = data.mechanism;
+            document.getElementById('opto-model').textContent = data.model;
+            document.getElementById('opto-hardware').textContent = data.hardware;
+        }
+
+        // 聯絡資訊 Modal 控制
+        const contactModal = document.getElementById('contact-modal');
+
+        function openContactModal() {
+            if (!contactModal) return;
+            contactModal.classList.remove('hidden');
+            contactModal.classList.add('flex');
+        }
+
+        function closeContactModal() {
+            if (!contactModal) return;
+            contactModal.classList.add('hidden');
+            contactModal.classList.remove('flex');
+        }
+
+        // 點擊背景遮罩或按下 Esc 關閉 Modal
+        if (contactModal) {
+            contactModal.addEventListener('click', closeContactModal);
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeContactModal();
+        });
+
+        // 一鍵複製信箱功能 (不使用 alert)
+        function copyModalEmail() {
+            try {
+                const emailText = document.getElementById('modal-email-text').innerText.trim();
+                const tempInput = document.createElement('textarea');
+                tempInput.value = emailText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                const toast = document.getElementById('modal-copy-toast');
+                if (toast) {
+                    toast.classList.remove('hidden');
+                    setTimeout(() => {
+                        toast.classList.add('hidden');
+                    }, 3000);
+                }
+            } catch (err) {
+                console.error('複製信箱失敗:', err);
+            }
+        }
+    </script>
+</body>
+</html>
